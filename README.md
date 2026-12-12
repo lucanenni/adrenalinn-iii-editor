@@ -89,7 +89,7 @@ Captured offline from the factory data (no device connected).
 
 ```
 adrenalinn-editor/
-├── CLAUDE.md               ← Context for Claude Code
+├── ARCHITECTURE.md          ← Architecture rules, data layout, known bugs
 ├── README.md               ← This file
 ├── ARTIFACTS.md             ← Artifact inventory / project status
 ├── SYSEX_PRESETS.md         ← Worked SysEx byte examples (real factory data)
@@ -203,7 +203,7 @@ See [ARTIFACTS.md](ARTIFACTS.md) for what is still unverified.
 
 ## Developing with Claude Code
 
-This project includes `CLAUDE.md` with full context for Claude Code sessions.
+`ARCHITECTURE.md` holds the architecture rules, the data layout and the list of known bugs; read it before changing the code.
 
 ```bash
 # Install Claude Code
@@ -216,7 +216,7 @@ claude
 
 Common requests to make of Claude Code:
 - _"Add parameter X to panel Y"_
-- _"Implement improvement N from the list in CLAUDE.md"_
+- _"Implement improvement N from ARCHITECTURE.md"_
 - _"Fix the bug in file Z at line W"_
 - _"Add another preset to the famous-presets list"_
 

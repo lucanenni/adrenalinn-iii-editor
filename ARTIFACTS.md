@@ -2,7 +2,7 @@
 
 This file tracks what has been produced for the project, its status,
 and what's still open. For the current architecture and rules see
-[CLAUDE.md](CLAUDE.md); for setup and features see [README.md](README.md).
+ and features see [README.md](README.md).
 
 ---
 
@@ -52,7 +52,7 @@ and what's still open. For the current architecture and rules see
 
 | File | Status | Notes |
 |------|--------|------|
-| `CLAUDE.md` | ✅ Complete | Project context, architecture rules, SysEx protocol, to-do list |
+| `ARCHITECTURE.md` | ✅ Complete | Architecture rules, SysEx protocol details, data layout, known bugs, design notes |
 | `README.md` | ✅ Complete | User-facing documentation, setup, structure |
 | `.gitignore` | ✅ Complete | Node, macOS, editor, temp files |
 
@@ -110,7 +110,7 @@ drumbeats) live in a dedicated file: **[SYSEX_PRESETS.md](SYSEX_PRESETS.md)**.
 - MIDI Clock step counter on the display (`S.XX`)
 
 ### Medium-priority improvements
-See [CLAUDE.md](CLAUDE.md#implemented-improvements-medium-priority) for
+See [ARCHITECTURE.md](ARCHITECTURE.md#design-notes--medium-priority-features) for
 details — preset/drumbeat naming, A/B comparison, undo/redo, and
 copy-slot-to-slot are all implemented.
 

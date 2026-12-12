@@ -2,7 +2,7 @@
 /**
  * Extracts the inline `<script type="module">` block from each entry point
  * and syntax-checks it with `node --check` — the manual technique already
- * documented in CLAUDE.md, wired up here so CI runs it automatically.
+ * documented in ARCHITECTURE.md, wired up here so CI runs it automatically.
  */
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Keeps sw.js's hand-maintained PRECACHE_URLS honest (CLAUDE.md rule 7): every listed file must
+ * Keeps sw.js's hand-maintained PRECACHE_URLS honest (ARCHITECTURE.md rule 7): every listed file must
  * exist (a missing one makes the whole Service Worker install fail) and every src/**\/*.js file
  * must be listed (otherwise it is missing offline).
  */
