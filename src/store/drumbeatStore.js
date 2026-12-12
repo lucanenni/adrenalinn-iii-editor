@@ -17,7 +17,7 @@ const DB_PARAM_ADDR = {
   fxSend:   { addr: 0x01 },
   // addr 0x02 = treble/dist (packed mode+value)
   timebase: { addr: 0x03 },
-  // addr 0x04..0x07 = BCD sound-vol (always resend full buf)
+  // addr 0x04..0x07 = decimal sound-vol (always resend full buf)
   tempo:    { addr: 0x08 },
 };
 

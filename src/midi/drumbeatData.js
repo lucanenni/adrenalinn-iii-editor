@@ -8,10 +8,10 @@
  *  1   FX Send         0-99(delay) / 100-199(input) / 200-249(reverb)
  *  2   Treble/Distort  0=off / 1-10=treble t0..t90 / 11-20=distortion d0..d90
  *  3   Timebase        0=8n / 1=8t / 2=16n / 3=16h / 4=16s
- *  4   Bass sound-vol  BCD: hi-nibble=sound(1-9), lo-nibble=volume(0-9)
- *  5   Snare sound-vol BCD same
- *  6   Hihat sound-vol BCD same
- *  7   Perc sound-vol  BCD same
+ *  4   Bass sound-vol  DECIMAL: tens=sound(1-9), units=volume(0-9) (e.g. 75 = sound 7, vol 5)
+ *  5   Snare sound-vol decimal, same
+ *  6   Hihat sound-vol decimal, same
+ *  7   Perc sound-vol  decimal, same (sound = bank 1-5)
  *  8   Tempo           30-250
  *  9-11  Unused
  * 12-43 Steps: 32 bytes, bits 0-1=bass, 2-3=snare, 4-5=hihat, 6-7=perc
@@ -120,14 +120,15 @@ export function parseDrumbeat(raw) {
     trebleDistValue = (b[2] - 11) * 10; // 0-90
   }
 
-  // BCD sound-vol decode: hi nibble = sound(1-9), lo nibble = vol(0-9).
+  // Decimal sound-vol decode: tens = sound(1-9), units = vol(0-9). Not nibbles:
+  // factory drumbeats hold bytes such as 29/28/30, impossible as nibbles (vol 13/12/14).
   // No floor here: encodeSV writes the hi-nibble back verbatim, so flooring
   // a genuine 0 (e.g. a factory "Blank" slot, which is all-zero bytes) up
   // to 1 would silently change it to 1 the next time this drumbeat is
   // resent (e.g. after editing an unrelated field triggers a full resend).
   const decodeSV = byte => ({
-    sound:  (byte >> 4) & 0x0F,
-    volume: byte & 0x0F,
+    sound:  Math.floor(byte / 10),
+    volume: byte % 10,
   });
 
   // Steps: 32 bytes, 2 bits per voice
@@ -178,9 +179,9 @@ export function serializeDrumbeat(d) {
 
   b[3] = d.timebase ?? 2; // default 16n
 
-  // BCD sound-vol encode
+  // Decimal sound-vol encode
   const encodeSV = sv =>
-    (((sv?.sound ?? 1) & 0x0F) << 4) | ((sv?.volume ?? 7) & 0x0F);
+    Math.min(255, Math.max(0, sv?.sound ?? 1) * 10 + Math.min(9, Math.max(0, sv?.volume ?? 7)));
 
   b[4] = encodeSV(d.bass);
   b[5] = encodeSV(d.snare);

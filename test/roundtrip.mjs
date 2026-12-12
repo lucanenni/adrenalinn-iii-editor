@@ -168,13 +168,14 @@ export function runRoundTripTests() {
     check(`${mode}/${value}`, [d2.trebleDistMode, d2.trebleDistValue], [mode, mode === 'off' ? 0 : value]);
   }
 
-  group('drumbeat · bytes 4-7 — bass/snare/hihat/perc BCD sound-vol');
+  group('drumbeat · bytes 4-7 — bass/snare/hihat/perc decimal sound-vol');
   for (const voice of ['bass', 'snare', 'hihat', 'perc']) {
     for (let sound = 1; sound <= 9; sound++) {
       for (const volume of [0, 5, 9]) {
         const raw = serializeDrumbeat({ ...defaultDrumbeat(), [voice]: { sound, volume } });
         const d2 = parseDrumbeat(raw);
         check(`${voice} sound=${sound} vol=${volume}`, d2[voice], { sound, volume });
+        check(`${voice} sound=${sound} vol=${volume} byte`, raw[{bass:4,snare:5,hihat:6,perc:7}[voice]], sound * 10 + volume);
       }
     }
   }
