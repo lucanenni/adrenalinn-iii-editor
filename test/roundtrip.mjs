@@ -13,7 +13,7 @@
  */
 import { parsePreset, serializePreset, defaultPreset, filterTypeOptions, FILTER_TYPE_LABELS, MOD_EFFECTS, EFFECT_SWITCH_OPTS, AMP_MODELS, MOD_EFFECT_NAMES, AMP_MODEL_NAMES, EFFECT_SWITCH_NAMES,
   FX_ORDER, MOD_SOURCES, LFO_WAVES, FX_ORDER_NAMES, MOD_SOURCE_NAMES, LFO_WAVE_NAMES, FILTER_TYPE_NAMES } from '../src/midi/presetData.js';
-import { parseDrumbeat, serializeDrumbeat, defaultDrumbeat } from '../src/midi/drumbeatData.js';
+import { parseDrumbeat, serializeDrumbeat, defaultDrumbeat, timebaseName } from '../src/midi/drumbeatData.js';
 import { parseSystem, clampSystemValue, buildSystemParam, balanceLabel, SYSTEM_FIELDS, FOOT_SWITCH_FIELDS, FOOT_DESTINATIONS } from '../src/midi/systemData.js';
 import { parseSysEx, pack7bit, unpack7bit, buildFactoryInit, buildRequestSystem, buildSendPresetEditBuf, buildSendDrumbeat, parseIdentityReply, MSG } from '../src/midi/sysex.js';
 import { splitSysEx, buildSyxFile, readSyxFile, buildDumpSyx, formatBytes } from '../src/midi/syxFile.js';
@@ -179,6 +179,11 @@ export function runRoundTripTests() {
       }
     }
   }
+
+  group('drumbeat · timebase names');
+  check('documented codes', [0,1,2,3,4].map(timebaseName), ['8n','8t','16n','16h','16s']);
+  check('undocumented codes are marked', [5,7,17].map(timebaseName), ['9?','10h?','15?']);
+  check('out of range', timebaseName(18), '#18');
 
   group('drumbeat · byte 3 — timebase');
   for (let tb = 0; tb <= 4; tb++) {

@@ -7,7 +7,7 @@ import { Knob, Toggle } from './Knob.js';
 import { SequencerGrid } from './SequencerGrid.js';
 import { drumbeatStore } from '../store/drumbeatStore.js';
 import {
-  TIMEBASES, TIMEBASE_LABELS, BASS_SOUNDS, SNARE_SOUNDS,
+  TIMEBASES, TIMEBASE_LABELS, timebaseName, BASS_SOUNDS, SNARE_SOUNDS,
   HIHAT_SOUNDS, PERC_BANKS, fxSendLabel,
 } from '../midi/drumbeatData.js';
 
@@ -294,7 +294,7 @@ export class DrumbeatPanel {
     this._knobs['percVolume']?.setValue(db.perc?.volume ?? 5);
 
     this._updateFxSendLabel(db.fxSend);
-    if (this._timbaseLabel) this._timbaseLabel.textContent = TIMEBASE_LABELS[db.timebase] ?? '';
+    if (this._timbaseLabel) this._timbaseLabel.textContent = TIMEBASE_LABELS[db.timebase] ?? ('code ' + db.timebase + ' (' + timebaseName(db.timebase) + ', undocumented)');
   }
 
   // ── Store subscriptions ───────────────────────────────────────────────────

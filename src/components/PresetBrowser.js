@@ -18,7 +18,7 @@ import { midi }          from '../midi/midiManager.js';
 import { buildSelectPreset, buildSelectDrumbeat } from '../midi/sysex.js';
 import { buildSyxFile, readSyxFile, buildDumpSyx } from '../midi/syxFile.js';
 import { AMP_MODELS, MOD_EFFECTS, AMP_MODEL_NAMES, MOD_EFFECT_NAMES } from '../midi/presetData.js';
-import { TIMEBASES }                from '../midi/drumbeatData.js';
+import { timebaseName }              from '../midi/drumbeatData.js';
 import { FamousPresetsPanel }       from './FamousPresetsPanel.js';
 
 export class PresetBrowser {
@@ -329,7 +329,7 @@ export class PresetBrowser {
     if (parsed.amp !== undefined) {
       return [AMP_MODELS[parsed.amp], AMP_MODEL_NAMES[parsed.amp], MOD_EFFECTS[parsed.modEffect], MOD_EFFECT_NAMES[parsed.modEffect]].filter(Boolean).join(' ');
     }
-    return TIMEBASES[parsed.timebase] ?? '';
+    return timebaseName(parsed.timebase);
   }
 
   _buildRow(slot, rec) {
@@ -508,7 +508,7 @@ export class PresetBrowser {
     // Timebase
     const tdTb = document.createElement('td');
     tdTb.style.cssText = 'padding:5px 6px;font-size:10px;font-family:var(--font-ui);';
-    tdTb.textContent = d ? (TIMEBASES[d.timebase] ?? '?') : '—';
+    tdTb.textContent = d ? timebaseName(d.timebase) : '—';
     tdTb.style.color = d ? 'var(--amber)' : 'var(--border2)';
     tr.appendChild(tdTb);
 

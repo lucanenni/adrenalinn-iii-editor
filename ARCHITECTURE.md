@@ -53,6 +53,7 @@ survive a round-trip while `trebleDistMode` was `'off'` (fixed to `0`, since
 byte 2 is always 0 in that mode regardless of the value field).
 
 ## Known bugs and fixes applied
+- **Timebase codes 5-17 are undocumented**: our spec lists 0-4 only. The Kitusai/adrenalinn-editor project (MIT, Copyright (c) 2026 Kitusai) lists 13 more labels (`9 10 10h 10s 11 12 12h 12s 13 14 14h 14s 15`, "announced for a future software"). `TIMEBASES_UNDOCUMENTED`/`timebaseName()` in `drumbeatData.js` only name such a value in the Library and the Drumbeat panel (marked `?` / "undocumented"); the editor never writes them and their step maps are unknown. Not tested on our pedal
 - **Drum sound bytes (drumbeat bytes 4-7) are decimal, not nibbles**: `sound*10 + volume` (75 = sound 7, volume 5). Factory drumbeats hold bytes such as 29/28/30, impossible as nibbles (volume 13/12/14); the independent Kitusai/adrenalinn-editor project reports the same layout, verified on hardware (firmware 3.0.3). Fixed offline in `drumbeatData.js`; not yet re-checked on our own pedal
 - **Template literal with a hex alpha suffix**: `` `color${val}88` `` crashes some parsers — use string concatenation instead: `'color' + val + '88'`
 - **Duplicate `display:none`**: `#editorWrap` had `display:none` written twice in the HTML — keep only one

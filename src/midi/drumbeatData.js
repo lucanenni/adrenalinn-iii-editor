@@ -23,6 +23,22 @@ export const TIMEBASE_LABELS = [
   '1/8 Notes','1/8 Triplets','1/16 Notes','1/16 Half-swing','1/16 Swing'
 ];
 
+// Codes 5-17 are NOT in the MIDI spec we use and are untested on our pedal. They are listed
+// by the independent project Kitusai/adrenalinn-editor (MIT, Copyright (c) 2026 Kitusai,
+// Sources/AdrenaLinnCore/Tables.swift), which labels them "announced for a future software".
+// We only use them to NAME a value found in a loaded drumbeat; the editor never writes them
+// (the Timebase knob stays 0-4) and the step maps below are defined for 0-4 only.
+export const TIMEBASES_UNDOCUMENTED = [
+  '9','10','10h','10s','11','12','12h','12s','13','14','14h','14s','15',
+]; // index 0 = raw code 5 … index 12 = raw code 17
+
+// Short name of a raw timebase code; undocumented codes are marked with a trailing '?'
+export function timebaseName(code) {
+  if (code >= 0 && code < TIMEBASES.length) return TIMEBASES[code];
+  const u = TIMEBASES_UNDOCUMENTED[code - TIMEBASES.length];
+  return u ? u + '?' : '#' + code;
+}
+
 // ── Step counts per timebase ──────────────────────────────────────────────────
 // 8n → 16 active steps (cols 1,3 only)
 // 8t → 24 active steps (every 4th step disabled)

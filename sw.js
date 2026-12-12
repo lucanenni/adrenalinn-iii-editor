@@ -13,7 +13,7 @@
  * project, and bump CACHE_NAME whenever the list or any cached file
  * changes, so clients pick up a clean cache instead of a stale mix.
  */
-const CACHE_NAME = 'al3-editor-v40';
+const CACHE_NAME = 'al3-editor-v41';
 
 const PRECACHE_URLS = [
   './',
