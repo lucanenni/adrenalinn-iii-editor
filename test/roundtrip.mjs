@@ -433,5 +433,29 @@ export function runRoundTripTests() {
     check('every preset is a factory preset with an official name', all.every(p => p.base && p.base.name), true);
   }
 
+  group('factory drumbeats · sound bytes are decimal (tens = sound, units = volume)');
+  {
+    const all = FAMOUS_SONGS.flatMap(s => s.presets);
+    const seen = new Map();
+    for (const p of all) seen.set(p.drumbeatSlot, p);  // one real factory drumbeat per slot
+    const voices = ['bass', 'snare', 'hihat', 'perc'];
+    check('real factory drumbeats available', seen.size >= 5, true);
+    for (const [slot, p] of seen) {
+      const d = parseDrumbeat(p.drumbeat);
+      const bytes = [4, 5, 6, 7].map(i => p.drumbeat[i]);
+      check(`slot ${slot}: every byte is two decimal digits`, bytes.every(b => b <= 99), true);
+      check(`slot ${slot}: volume is 0-9 for every voice`, voices.every(v => d[v].volume >= 0 && d[v].volume <= 9), true);
+      check(`slot ${slot}: sound is 1-9 (percussion bank 1-5)`, voices.every(v => d[v].sound >= 1 && d[v].sound <= (v === 'perc' ? 5 : 9)), true);
+      check(`slot ${slot}: parsed sound*10+volume gives back the byte`, voices.map(v => d[v].sound * 10 + d[v].volume), bytes);
+    }
+    // Real bytes that are impossible as nibbles (volume 12-14) but valid decimal
+    const d28 = parseDrumbeat(seen.get(28).drumbeat);
+    check('drumbeat 28 (bytes 45 27 1D 27 hex): decimal reading', [d28.bass, d28.snare, d28.hihat, d28.perc],
+      [{ sound: 6, volume: 9 }, { sound: 3, volume: 9 }, { sound: 2, volume: 9 }, { sound: 3, volume: 9 }]);
+    const d20 = parseDrumbeat(seen.get(20).drumbeat);
+    check('drumbeat 20 (bytes 1D 1D 31 27 hex): decimal reading', [d20.bass, d20.snare, d20.hihat, d20.perc],
+      [{ sound: 2, volume: 9 }, { sound: 2, volume: 9 }, { sound: 4, volume: 9 }, { sound: 3, volume: 9 }]);
+  }
+
   return groups;
 }

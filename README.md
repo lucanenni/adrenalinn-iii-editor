@@ -173,7 +173,7 @@ Web MIDI and ES modules both require a secure context (http(s) or
 ## Testing
 
 ```bash
-# Data round-trip checks for presetData.js / drumbeatData.js, systemData.js and SysEx framing, dump files, famous presets (415 checks)
+# Data round-trip checks for presetData.js / drumbeatData.js, systemData.js and SysEx framing, dump files, famous presets (549 checks)
 node test/run.mjs
 
 # Store / write-session behaviour against a fake pedal that reproduces what the real one does (~8 s)

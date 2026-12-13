@@ -44,7 +44,7 @@ The message-ID table is in [README.md](README.md#sysex-protocol). Details that t
 
 ## Data round-trip self-test
 `self-test.html` independently re-derives the expected value for every packed
-byte/nibble in `presetData.js` and `drumbeatData.js` (the shared `test/roundtrip.mjs`, 523 checks in total now) and compares
+byte/nibble in `presetData.js` and `drumbeatData.js` (the shared `test/roundtrip.mjs`, 549 checks in total now) and compares
 it against what `parsePreset`/`serializePreset`/`parseDrumbeat`/`serializeDrumbeat`
 actually produce — open it over the local server after touching either file.
 It already caught two real issues once: the `ampBoost` parsing bug (see below)
