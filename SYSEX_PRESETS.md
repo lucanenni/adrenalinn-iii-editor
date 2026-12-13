@@ -121,10 +121,10 @@ Main decoded parameters:
 | 1 | `C9` | FX send | 201 (reverb) |
 | 2 | `00` | Treble/Distortion | off |
 | 3 | `02` | Timebase | 2 = 1/16 Notes |
-| 4 | `45` | Bass sound (hi) + volume (lo) | sound 4 (Tight 80s kick), vol 5 |
-| 5 | `27` | Snare sound + volume | sound 2 (Gated reverb snare), vol 7 |
-| 6 | `1D` | Hihat sound + volume | sound 1 (Metallic closed (shank)), vol 13 |
-| 7 | `27` | Percussion bank + volume | bank 2, vol 7 |
+| 4 | `45` | Bass sound-volume (decimal: tens = sound, units = volume) | 69 = sound 6 (Hard punchy kick), vol 9 |
+| 5 | `27` | Snare sound-volume (decimal) | 39 = sound 3 (Deep full snare), vol 9 |
+| 6 | `1D` | Hihat sound-volume (decimal) | 29 = sound 2 (Breathy loose hihat), vol 9 |
+| 7 | `27` | Percussion bank-volume (decimal) | 39 = bank 3 (Tom low / Tom mid / Tambourine), vol 9 |
 | 8 | `61` | Tempo | 97 BPM |
 | 9 | `00` | Unused (device holds non-zero values) | 00 00 00 |
 | 12 | `F3` | Steps 1-32: 2 bits per voice | bass bits 0-1, snare 2-3, hihat 4-5, percussion 6-7 |
@@ -156,10 +156,10 @@ Main decoded parameters:
 | 1 | `C9` | FX send | 201 (reverb) |
 | 2 | `00` | Treble/Distortion | off |
 | 3 | `03` | Timebase | 3 = 1/16 Half-swing |
-| 4 | `1D` | Bass sound (hi) + volume (lo) | sound 1 (Deep kick (room)), vol 13 |
-| 5 | `1D` | Snare sound + volume | sound 1 (Rimshot (room)), vol 13 |
-| 6 | `31` | Hihat sound + volume | sound 3 (Metallic closed hihat), vol 1 |
-| 7 | `27` | Percussion bank + volume | bank 2, vol 7 |
+| 4 | `1D` | Bass sound-volume (decimal: tens = sound, units = volume) | 29 = sound 2 (Hard kick (gated reverb)), vol 9 |
+| 5 | `1D` | Snare sound-volume (decimal) | 29 = sound 2 (Gated reverb snare), vol 9 |
+| 6 | `31` | Hihat sound-volume (decimal) | 49 = sound 4 (Loose open hihat), vol 9 |
+| 7 | `27` | Percussion bank-volume (decimal) | 39 = bank 3 (Tom low / Tom mid / Tambourine), vol 9 |
 | 8 | `6D` | Tempo | 109 BPM |
 | 9 | `10` | Unused (device holds non-zero values) | 10 20 10 |
 | 12 | `33` | Steps 1-32: 2 bits per voice | bass bits 0-1, snare 2-3, hihat 4-5, percussion 6-7 |
